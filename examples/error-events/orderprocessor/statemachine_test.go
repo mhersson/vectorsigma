@@ -5,6 +5,8 @@ import (
 )
 
 func TestOrderProcessor_SuccessfulOrder(t *testing.T) {
+	t.Parallel()
+
 	fsm := New()
 
 	err := fsm.Run()
@@ -22,10 +24,12 @@ func TestOrderProcessor_SuccessfulOrder(t *testing.T) {
 }
 
 func TestOrderProcessor_PaymentFailureTriggersErrorEvent(t *testing.T) {
+	t.Parallel()
+
 	fsm := New()
 
 	// Simulate a payment failure
-	fsm.ExtendedState.Data = make(map[string]interface{})
+	fsm.ExtendedState.Data = make(map[string]any)
 	fsm.ExtendedState.Data["simulate_payment_error"] = true
 
 	err := fsm.Run()
@@ -52,13 +56,15 @@ func TestOrderProcessor_PaymentFailureTriggersErrorEvent(t *testing.T) {
 }
 
 func TestOrderProcessor_InitializationErrorTriggersErrorEvent(t *testing.T) {
+	t.Parallel()
+
 	fsm := New()
 
 	// Force an initialization error by clearing the data map after initialization
 	// This will cause LoadSubject to fail
 	originalInitAction := fsm.StateConfigs[Initializing].Composite.StateConfigs[InitializingContext].Actions[0].Execute
 
-	fsm.StateConfigs[Initializing].Composite.StateConfigs[InitializingContext].Actions[0].Execute = func(params ...string) error {
+	fsm.StateConfigs[Initializing].Composite.StateConfigs[InitializingContext].Actions[0].Execute = func(_ ...string) error {
 		// Don't initialize the data map
 		return nil
 	}
@@ -96,7 +102,7 @@ func BenchmarkOrderProcessor_SuccessfulFlow(b *testing.B) {
 func BenchmarkOrderProcessor_ErrorHandling(b *testing.B) {
 	for i := 0; i < b.N; i++ {
 		fsm := New()
-		fsm.ExtendedState.Data = make(map[string]interface{})
+		fsm.ExtendedState.Data = make(map[string]any)
 		fsm.ExtendedState.Data["simulate_payment_error"] = true
 		_ = fsm.Run()
 	}
