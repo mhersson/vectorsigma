@@ -11,7 +11,7 @@ func (fsm *OrderProcessor) InitializeContextAction(_ ...string) error {
 
 	// Simulate initialization logic
 	if fsm.ExtendedState.Data == nil {
-		fsm.ExtendedState.Data = make(map[string]interface{})
+		fsm.ExtendedState.Data = make(map[string]any)
 	}
 
 	fsm.ExtendedState.Data["initialized"] = true
@@ -85,7 +85,7 @@ func (fsm *OrderProcessor) HandleErrorAction(_ ...string) error {
 
 	// Initialize Data map if needed
 	if fsm.ExtendedState.Data == nil {
-		fsm.ExtendedState.Data = make(map[string]interface{})
+		fsm.ExtendedState.Data = make(map[string]any)
 	}
 
 	// Log error details

@@ -15,5 +15,5 @@ type Context struct {
 // should only read the extended state to assess their value.
 type ExtendedState struct {
 	Error error
-	Data  map[string]interface{} // Custom data storage for the order processor
+	Data  map[string]any // Custom data storage for the order processor
 }

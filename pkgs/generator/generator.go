@@ -68,7 +68,7 @@ func (g *Generator) ExecuteTemplate(filename string) ([]byte, error) {
 	transitionIndex := func(transitions []uml.Transition, currentIndex int) int {
 		count := 0
 
-		for i := 0; i < currentIndex; i++ {
+		for i := range currentIndex {
 			if !transitions[i].IsEvent {
 				count++
 			}
