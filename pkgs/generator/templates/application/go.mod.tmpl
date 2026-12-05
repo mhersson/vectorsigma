@@ -1,3 +1,10 @@
+{{/*
+  The go directive is the oldest Go release that still receives security
+  fixes (Go supports the two most recent releases). Bump it together with
+  the go directive in vectorsigma's own go.mod, keeping it one release
+  behind. The generated code requires at least go 1.22 (per-iteration loop
+  variables in parallel subtests).
+*/ -}}
 module {{ .Module }}
 
-go 1.23
+go 1.26
