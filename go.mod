@@ -5,7 +5,7 @@ go 1.27.4
 require (
 	github.com/dave/dst v0.28.0
 	github.com/google/go-cmp v0.7.0
-	github.com/spf13/afero v1.16.0
+	github.com/spf13/afero v1.16.1
 	github.com/spf13/cobra v1.10.2
 	github.com/stretchr/testify v1.12.1
 	golang.org/x/mod v0.43.0
